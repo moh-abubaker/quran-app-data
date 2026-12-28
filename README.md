@@ -19,3 +19,25 @@ Attribution: Tafsir Center for Quranic Studies (https://tafsir.net), licensed un
 تُبنى الملفات بالأداة `05_tools/build_tafsir_packs.mjs` في مستودع التطبيق.
 
 **صيغة الملف:** `FTAF1\n`، ثم طول الفهرس (u32 little endian)، ثم فهرس JSON فيه موضع كل سورة وطولها، ثم JSON مضغوط بـ gzip لكل سورة: `[[النص, [الحواشي]], ...]` لكل آية.
+
+## كتب السنة (`sunnah/v1/`)
+
+| الملف | الكتاب | الطبعة | الأحاديث |
+|---|---|---|---|
+| `muslim.pack` | صحيح مسلم، الإمام مسلم بن الحجاج | دار إحياء التراث العربي، ترقيم محمد فؤاد عبد الباقي | ٣٠٣٣ (الرقم ١٨٢٤ غير موجود في الملف المصدر) |
+| `ahmad.pack` | مسند الإمام أحمد بن حنبل | مؤسسة الرسالة | ٢٧٦٤٧ |
+
+في كل ملف طبقتان منفصلتان، لكل منهما مصدرها ورخصتها:
+
+| الطبقة | المصدر | الرخصة |
+|---|---|---|
+| النص والأبواب والأرقام | مدوّنة [OpenITI](https://openiti.org)، [إصدار Zenodo رقم 17767721](https://zenodo.org/records/17767721)، من نصوص المكتبة الشاملة | [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/): ذكر المصدر، وعدم الاستخدام التجاري، والمشاركة بالرخصة نفسها |
+| التشكيل | [Open-Hadith-Data](https://github.com/mhashim6/Open-Hadith-Data)، وأصل ملفاته برنامج Islam Ware (2006–2014) | [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/) للقاعدة و[DbCL 1.0](https://opendatacommons.org/licenses/dbcl/1-0/) لمحتواها، كما يعلن المشروع |
+
+Attribution: hadith texts from the OpenITI corpus (https://openiti.org), licensed under CC BY-NC-SA 4.0; this adapted text is shared under the same licence, for non-commercial use only. The vowel layer contains information from Open-Hadith-Data, made available under the Open Database License (ODbL) 1.0, and this derived layer is offered under the ODbL 1.0 too.
+
+**ما الذي تغيّر:** حُذفت علامات الصفحات وتعليقات المحقق المعاصر، وصُحّح موضع أرقام قليلة، ولم تُغيَّر كلمة. ونُقل التشكيل إلى الكلمة المطابقة في موضعها فقط، وما عداها بقي دون تشكيل. ولا تُذكر درجات أحاديث المسند. ولم تُراجع الملفات بعد من أهل العلم.
+
+إن كنت صاحب حق في شيء من هذه الملفات فافتح Issue في هذا المستودع لنصححه أو نحذفه.
+
+تُبنى الملفات بالأداة `05_tools/build_sunnah_books.mjs` في مستودع التطبيق، وتبدأ بـ `FSUN1\n`.
